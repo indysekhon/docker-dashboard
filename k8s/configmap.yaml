@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: monitoring-config
+  namespace: monitoring
+data:
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: monitoring
+  DB_USER: monitoring
+  PORT: "3001"
+  COLLECTION_INTERVAL_MS: "5000"
+  HISTORY_LIMIT: "60"
+  NODE_ENV: production
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: monitoring-secrets
+  namespace: monitoring
+type: Opaque
+stringData:
+  # NOTE: rotate this before deploying anywhere real. Provided here so the manifests work out of the box.
+  DB_PASSWORD: monitoring
+  POSTGRES_PASSWORD: monitoring

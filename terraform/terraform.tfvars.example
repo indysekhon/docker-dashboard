@@ -1,0 +1,15 @@
+aws_region   = "us-east-1"
+project_name = "monitoring-dashboard"
+environment  = "dev"
+
+# Image tags pushed by CI; default "latest" works for first deploy.
+backend_image_tag  = "latest"
+frontend_image_tag = "latest"
+
+# ── Cost knobs ─────────────────────────────────────────────────
+# Defaults are tuned for a free-tier demo (no NAT, 1 task each, 1-day logs).
+# Flip cost_optimized=false for the production HA layout (NAT GW + private subnets).
+cost_optimized         = true
+backend_desired_count  = 1
+frontend_desired_count = 1
+log_retention_days     = 1
